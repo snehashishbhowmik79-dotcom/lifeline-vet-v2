@@ -1,0 +1,116 @@
+/* Lifeline VET — Design Tokens (Light, Dark, High Contrast, Font Scale) */
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-scale: 1;
+
+  /* Core calm animal-health palette */
+  --bg: #F6F7F4;
+  --surface: #FFFFFF;
+  --surface-2: #F0F3EF;
+  --surface-elevated: #FFFFFF;
+  --border: #DCE2DA;
+  --border-strong: #C2CCC0;
+
+  --text: #18201C;
+  --text-muted: #56635C;
+  --text-subtle: #6D7A73;
+
+  --primary: #146C5A;
+  --primary-hover: #0F5647;
+  --primary-soft: #E3F2EE;
+  --primary-contrast: #FFFFFF;
+
+  /* Warm consultation accent (used for Doctor Profile CTA, back button, stars, directions) */
+  --gold: #F8C936;
+  --gold-hover: #EAB920;
+  --gold-soft: #FFF3C4;
+  --gold-border: #F2C94C;
+  --gold-text: #1B1D17;
+
+  /* Semantic status */
+  --ok-bg: #E6F6EE;
+  --ok-text: #14653F;
+  --warn-bg: #FEF3C7;
+  --warn-text: #92400E;
+  --danger-bg: #FEE2E2;
+  --danger-text: #991B1B;
+  --info-bg: #E0F2FE;
+  --info-text: #075985;
+
+  /* Portrait backdrop for doctor consultation profile */
+  --portrait-bg: #FFFFFF;
+
+  /* Shadows & radii */
+  --shadow-xs: 0 1px 2px rgba(15, 25, 20, 0.05);
+  --shadow-sm: 0 4px 12px rgba(15, 25, 20, 0.07);
+  --shadow-md: 0 10px 28px rgba(15, 25, 20, 0.12);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --tap: 44px;
+  --header-h: 60px;
+  --nav-h: 64px;
+}
+
+[data-theme="dark"] {
+  --bg: #0E1412;
+  --surface: #17201D;
+  --surface-2: #1E2925;
+  --surface-elevated: #222F2A;
+  --border: #2B3A34;
+  --border-strong: #3E524A;
+
+  --text: #EEF3F0;
+  --text-muted: #B0BEB8;
+  --text-subtle: #8C9D96;
+
+  --primary: #39B89A;
+  --primary-hover: #4CCAA9;
+  --primary-soft: #13352D;
+  --primary-contrast: #081915;
+
+  --gold: #F5C531;
+  --gold-hover: #FFD24A;
+  --gold-soft: #3A3114;
+  --gold-border: #D9AD26;
+  --gold-text: #161812;
+
+  --ok-bg: #113224;
+  --ok-text: #6EE7B7;
+  --warn-bg: #3B2B0E;
+  --warn-text: #FCD34D;
+  --danger-bg: #3E1518;
+  --danger-text: #FCA5A5;
+  --info-bg: #102B3F;
+  --info-text: #7DD3FC;
+
+  --portrait-bg: #1E2925;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 6px 16px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+[data-contrast="high"] {
+  --border: #18201C;
+  --border-strong: #000000;
+  --text-muted: #222B27;
+  --text-subtle: #2F3A35;
+}
+
+[data-theme="dark"][data-contrast="high"] {
+  --border: #DCE6E1;
+  --border-strong: #FFFFFF;
+  --text: #FFFFFF;
+  --text-muted: #E3ECE8;
+  --text-subtle: #CFDCD6;
+}
+
+[data-font="large"] {
+  --font-scale: 1.14;
+}

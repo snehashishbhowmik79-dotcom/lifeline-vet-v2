@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "status": "pending_vet_review",
+    "note_en": "General guidance — pending vet review. Confirm exact vaccine dates and doses with your veterinarian.",
+    "note_bn": "সাধারণ নির্দেশিকা — পশুচিকিৎসকের পর্যালোচনা বাকি। সঠিক টিকার তারিখ ও মাত্রা আপনার পশুচিকিৎসকের সাথে নিশ্চিত করুন।",
+    "region": "Tripura, India",
+    "updated": "2026-12-01"
+  },
+  "schedules": {
+    "Dog": [
+      { "id": "dog_rabies", "name_en": "Anti-Rabies (ARV)", "name_bn": "অ্যান্টি-র‍্যাবিস (জলাতঙ্ক)", "firstDoseAge_en": "3 months", "firstDoseAge_bn": "৩ মাস", "intervalDays": 365, "notes_en": "Core annual booster recommended.", "notes_bn": "প্রতি বছর বুস্টার ডোজ।" },
+      { "id": "dog_dhppi", "name_en": "DHPPi (7-in-1 / 9-in-1)", "name_bn": "ডিএইচপিপিআই (মিশ্র টিকা)", "firstDoseAge_en": "6–8 weeks", "firstDoseAge_bn": "৬–৮ সপ্তাহ", "intervalDays": 365, "notes_en": "Puppy series followed by yearly booster.", "notes_bn": "শুরুর ডোজের পর বার্ষিক বুস্টার।" },
+      { "id": "dog_deworm", "name_en": "Deworming", "name_bn": "কৃমিনাশক", "firstDoseAge_en": "2–4 weeks", "firstDoseAge_bn": "২–৪ সপ্তাহ", "intervalDays": 90, "notes_en": "Typically every 3 months for adults.", "notes_bn": "সাধারণত প্রতি ৩ মাস পর।" }
+    ],
+    "Cat": [
+      { "id": "cat_rabies", "name_en": "Anti-Rabies (ARV)", "name_bn": "অ্যান্টি-র‍্যাবিস (জলাতঙ্ক)", "firstDoseAge_en": "3 months", "firstDoseAge_bn": "৩ মাস", "intervalDays": 365, "notes_en": "Annual booster recommended.", "notes_bn": "বার্ষিক বুস্টার।" },
+      { "id": "cat_fvrcp", "name_en": "FVRCP (Tricat)", "name_bn": "এফভিআরসিপি (ট্রাইক্যাট)", "firstDoseAge_en": "8 weeks", "firstDoseAge_bn": "৮ সপ্তাহ", "intervalDays": 365, "notes_en": "Protects against common viral infections.", "notes_bn": "সাধারণ ভাইরাস সংক্রমণ থেকে সুরক্ষা।" },
+      { "id": "cat_deworm", "name_en": "Deworming", "name_bn": "কৃমিনাশক", "firstDoseAge_en": "3–4 weeks", "firstDoseAge_bn": "৩–৪ সপ্তাহ", "intervalDays": 90, "notes_en": "Usually every 3 months.", "notes_bn": "সাধারণত প্রতি ৩ মাস পর।" }
+    ],
+    "Cow": [
+      { "id": "cow_fmd", "name_en": "FMD (Foot & Mouth Disease)", "name_bn": "এফএমডি (খুরারোগ)", "firstDoseAge_en": "4 months", "firstDoseAge_bn": "৪ মাস", "intervalDays": 365, "notes_en": "Check government NADCP drive timing.", "notes_bn": "সরকারি টিকাদান কর্মসূচির সময় দেখুন।" },
+      { "id": "cow_hsbq", "name_en": "HS-BQ (Combined)", "name_bn": "এইচএস-বিকিউ (গলাফুলা ও বাদলা)", "firstDoseAge_en": "6 months", "firstDoseAge_bn": "৬ মাস", "intervalDays": 365, "notes_en": "Best scheduled before monsoon.", "notes_bn": "বর্ষার আগে দিলে ভালো।" },
+      { "id": "cow_deworm", "name_en": "Deworming", "name_bn": "কৃমিনাশক", "firstDoseAge_en": "1 month", "firstDoseAge_bn": "১ মাস", "intervalDays": 120, "notes_en": "Generally every ~4 months.", "notes_bn": "সাধারণত প্রতি ৪ মাস পর।" }
+    ],
+    "Buffalo": [
+      { "id": "buf_fmd", "name_en": "FMD (Foot & Mouth Disease)", "name_bn": "এফএমডি (খুরারোগ)", "firstDoseAge_en": "4 months", "firstDoseAge_bn": "৪ মাস", "intervalDays": 365, "notes_en": "Annual booster (or bi-annual in high-risk areas).", "notes_bn": "বার্ষিক বুস্টার (ঝুঁকিপূর্ণ এলাকায় ৬ মাস পর)।" },
+      { "id": "buf_hsbq", "name_en": "HS-BQ (Combined)", "name_bn": "এইচএস-বিকিউ (গলাফুলা ও বাদলা)", "firstDoseAge_en": "6 months", "firstDoseAge_bn": "৬ মাস", "intervalDays": 365, "notes_en": "Before monsoon season.", "notes_bn": "বর্ষা শুরুর আগে।" },
+      { "id": "buf_deworm", "name_en": "Deworming", "name_bn": "কৃমিনাশক", "firstDoseAge_en": "1 month", "firstDoseAge_bn": "১ মাস", "intervalDays": 120, "notes_en": "Generally every ~4 months.", "notes_bn": "সাধারণত প্রতি ৪ মাস পর।" }
+    ],
+    "Goat": [
+      { "id": "goat_ppr", "name_en": "PPR", "name_bn": "পিপিআর (ছাগলের প্লেগ)", "firstDoseAge_en": "3–4 months", "firstDoseAge_bn": "৩–৪ মাস", "intervalDays": 365, "notes_en": "Key flock protection vaccine.", "notes_bn": "ছাগলের গুরুত্বপূর্ণ টিকা।" },
+      { "id": "goat_et", "name_en": "Enterotoxaemia (ET)", "name_bn": "এন্টেরোটক্সিমিয়া (ইটি)", "firstDoseAge_en": "3 months", "firstDoseAge_bn": "৩ মাস", "intervalDays": 180, "notes_en": "Often repeated every 6 months.", "notes_bn": "সাধারণত প্রতি ৬ মাস পর।" },
+      { "id": "goat_fmd", "name_en": "FMD", "name_bn": "এফএমডি (খুরারোগ)", "firstDoseAge_en": "4 months", "firstDoseAge_bn": "৪ মাস", "intervalDays": 365, "notes_en": "Yearly booster.", "notes_bn": "বার্ষিক বুস্টার।" },
+      { "id": "goat_deworm", "name_en": "Deworming", "name_bn": "কৃমিনাশক", "firstDoseAge_en": "1 month", "firstDoseAge_bn": "১ মাস", "intervalDays": 90, "notes_en": "Often every 3 months in wet climates.", "notes_bn": "ভিজা আবহাওয়ায় প্রতি ৩ মাস পর।" }
+    ],
+    "Pig": [
+      { "id": "pig_csf", "name_en": "Classical Swine Fever (CSF)", "name_bn": "সোয়াইন ফিভার (সিএসএফ)", "firstDoseAge_en": "2 months", "firstDoseAge_bn": "২ মাস", "intervalDays": 365, "notes_en": "Annual booster; confirm local drive.", "notes_bn": "বার্ষিক বুস্টার; স্থানীয় কর্মসূচি দেখুন।" },
+      { "id": "pig_fmd", "name_en": "FMD", "name_bn": "এফএমডি (খুরারোগ)", "firstDoseAge_en": "2–3 months", "firstDoseAge_bn": "২–৩ মাস", "intervalDays": 365, "notes_en": "Yearly schedule.", "notes_bn": "বার্ষিক টিকা।" },
+      { "id": "pig_deworm", "name_en": "Deworming", "name_bn": "কৃমিনাশক", "firstDoseAge_en": "1 month", "firstDoseAge_bn": "১ মাস", "intervalDays": 120, "notes_en": "Generally every 4 months.", "notes_bn": "সাধারণত প্রতি ৪ মাস পর।" }
+    ],
+    "Poultry": [
+      { "id": "poul_rd", "name_en": "Ranikhet (ND / Lasota)", "name_bn": "রানীক্ষেত (লাসোটা)", "firstDoseAge_en": "5–7 days", "firstDoseAge_bn": "৫–৭ দিন", "intervalDays": 120, "notes_en": "Flock schedule varies by layer/broiler.", "notes_bn": "লেয়ার/ব্রয়লার অনুযায়ী সময় ভিন্ন হতে পারে।" },
+      { "id": "poul_ibd", "name_en": "IBD (Gumboro)", "name_bn": "গামবোরো (আইবিডি)", "firstDoseAge_en": "14 days", "firstDoseAge_bn": "১৪ দিন", "intervalDays": 180, "notes_en": "Check with vet for flock batches.", "notes_bn": "দলের জন্য চিকিৎসকের পরামর্শ নিন।" },
+      { "id": "poul_deworm", "name_en": "Deworming", "name_bn": "কৃমিনাশক", "firstDoseAge_en": "6 weeks", "firstDoseAge_bn": "৬ সপ্তাহ", "intervalDays": 90, "notes_en": "Commonly every 3 months.", "notes_bn": "সাধারণত প্রতি ৩ মাস পর।" }
+    ],
+    "Horse": [
+      { "id": "horse_tet", "name_en": "Tetanus Toxoid", "name_bn": "টিটেনাস টক্সয়েড", "firstDoseAge_en": "4–6 months", "firstDoseAge_bn": "৪–৬ মাস", "intervalDays": 365, "notes_en": "Annual booster recommended.", "notes_bn": "বার্ষিক বুস্টার।" },
+      { "id": "horse_rabies", "name_en": "Anti-Rabies", "name_bn": "অ্যান্টি-র‍্যাবিস", "firstDoseAge_en": "4–6 months", "firstDoseAge_bn": "৪–৬ মাস", "intervalDays": 365, "notes_en": "Yearly booster.", "notes_bn": "বার্ষিক বুস্টার।" },
+      { "id": "horse_deworm", "name_en": "Deworming", "name_bn": "কৃমিনাশক", "firstDoseAge_en": "2 months", "firstDoseAge_bn": "২ মাস", "intervalDays": 120, "notes_en": "Every 4 months as advised.", "notes_bn": "পরামর্শ অনুযায়ী প্রতি ৪ মাস পর।" }
+    ],
+    "Other": [
+      { "id": "other_deworm", "name_en": "General Deworming", "name_bn": "সাধারণ কৃমিনাশক", "firstDoseAge_en": "Ask vet", "firstDoseAge_bn": "চিকিৎসককে জিজ্ঞাসা করুন", "intervalDays": 120, "notes_en": "Consult a vet for species-specific plan.", "notes_bn": "প্রাণীভেদে চিকিৎসকের পরামর্শ নিন।" }
+    ]
+  }
+}
