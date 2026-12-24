@@ -11,12 +11,12 @@
  */
 
 export const FIREBASE_CONFIG = {
-  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_YOUR_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+  apiKey: "AIzaSyDLH06oZskQvOROeX7zX2Mk19LjVbaoBxk",
+  authDomain: "lifeline-vet-new.firebaseapp.com",
+  projectId: "lifeline-vet-new",
+  storageBucket: "lifeline-vet-new.firebasestorage.app",
+  messagingSenderId: "410955057046",
+  appId: "1:410955057046:web:d976ebe247cedb55e87fb7"
 };
 
 /**
