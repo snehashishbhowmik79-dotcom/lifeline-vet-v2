@@ -10,6 +10,7 @@ const APP_SHELL = [
   './css/tokens.css',
   './css/styles.css',
   './js/i18n.js',
+  './js/portal-icons.js',
   './js/utils.js',
   './js/demo-data.js',
   './js/store.js',

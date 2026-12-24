@@ -16,6 +16,7 @@ import {
 } from './client-ui.js';
 import { bindDoctorMain, bindDoctorNav, renderDoctorMain, renderDoctorNav } from './doctor-ui.js';
 import { getLang, setLang, speciesLabel, t } from './i18n.js';
+import { PORTAL_SVG } from './portal-icons.js';
 import { bindShopMain, bindShopNav, renderShopMain, renderShopNav } from './shop-ui.js';
 import {
   deleteAccountAndData,
@@ -37,6 +38,7 @@ import {
 import { esc, showToast } from './utils.js';
 
 let authMode = 'login'; // login | signup
+let selectedPortal = null; // null (landing cards) | 'client' | 'doctor' | 'shop'
 let signupRole = 'client';
 let chatOpen = false;
 let chatAnimalId = '';
@@ -117,6 +119,7 @@ function renderHeader() {
   h.querySelector('#btn-privacy')?.addEventListener('click', openPrivacyModal);
   h.querySelector('#btn-logout')?.addEventListener('click', async () => {
     resetRemindersFlag();
+    selectedPortal = null;
     await logout();
     renderApp();
   });
@@ -164,15 +167,123 @@ function renderDemoStrip() {
 
 function renderAuthScreen(main, nav) {
   nav.classList.add('hidden');
+
+  const portals = [
+    {
+      id: 'client',
+      title: t('roleClient'),
+      sub: t('portalClientSub'),
+      svg: PORTAL_SVG.client,
+      ctaClass: 'btn-primary'
+    },
+    {
+      id: 'doctor',
+      title: t('roleDoctor'),
+      sub: t('portalDoctorSub'),
+      svg: PORTAL_SVG.doctor,
+      ctaClass: 'btn-gold'
+    },
+    {
+      id: 'shop',
+      title: t('roleShop'),
+      sub: t('portalShopSub'),
+      svg: PORTAL_SVG.shop,
+      ctaClass: 'btn-primary'
+    },
+    {
+      id: 'admin',
+      title: t('adminPortal'),
+      sub: t('portalAdminSub'),
+      svg: PORTAL_SVG.admin,
+      ctaClass: 'btn'
+    }
+  ];
+
+  // View 1: 4 separate illustrated portal sections (Client w/ man+dog, Doctor, Shop, Admin)
+  if (!selectedPortal) {
+    main.innerHTML = `
+      <div class="landing-wrap">
+        <div class="auth-hero">
+          <img src="./assets/icon.svg" alt="${esc(t('appName'))}" />
+          <h1>${esc(t('appName'))}</h1>
+          <p>${esc(t('tagline'))}</p>
+        </div>
+
+        <div class="portal-section-head">
+          <h2>${esc(t('portalHeading'))}</h2>
+          <p>${esc(t('portalSubheading'))}</p>
+        </div>
+
+        <div class="portal-grid">
+          ${portals.map((p) => `
+            <section class="portal-card portal-${p.id}" aria-label="${esc(p.title)}">
+              <div class="portal-art">${p.svg}</div>
+              <div class="portal-badge">${esc(t('selectedPortal'))}</div>
+              <h3 class="portal-title">${esc(p.title)}</h3>
+              <p class="portal-desc">${esc(p.sub)}</p>
+              <div class="portal-actions">
+                ${p.id === 'admin' ? `
+                  <a class="btn ${p.ctaClass} btn-block btn-sm" href="./admin.html">${esc(t('openAdminPortal'))}</a>
+                  <button type="button" class="btn btn-gold-outline btn-block btn-sm" data-demo-portal="admin">${esc(t('tryDemoBtn'))}</button>
+                ` : `
+                  <button type="button" class="btn ${p.ctaClass} btn-block btn-sm" data-open-portal="${p.id}">${esc(t('enterPortal'))}</button>
+                  <button type="button" class="btn btn-gold-outline btn-block btn-sm" data-demo-portal="${p.id}">${esc(t('tryDemoBtn'))}</button>
+                `}
+              </div>
+            </section>
+          `).join('')}
+        </div>
+
+        ${!isFirebaseReady() ? `
+          <p class="help-text" style="text-align:center;margin-top:16px;">
+            Firebase placeholders detected — offline Demo Mode ready on every portal card.
+          </p>
+        ` : ''}
+      </div>
+    `;
+
+    main.querySelectorAll('[data-open-portal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedPortal = btn.getAttribute('data-open-portal');
+        signupRole = selectedPortal;
+        authMode = 'login';
+        renderApp();
+      });
+    });
+
+    main.querySelectorAll('[data-demo-portal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const role = btn.getAttribute('data-demo-portal');
+        if (role === 'admin') {
+          enterDemoMode('admin');
+          window.location.href = './admin.html';
+          return;
+        }
+        resetRemindersFlag();
+        enterDemoMode(role);
+      });
+    });
+    return;
+  }
+
+  // View 2: Selected Portal Login / Sign Up form
+  const activePortal = portals.find((p) => p.id === selectedPortal) || portals[0];
   main.innerHTML = `
     <div class="auth-wrap">
-      <div class="auth-hero">
-        <img src="./assets/icon.svg" alt="${esc(t('appName'))}" />
-        <h1>${esc(t('appName'))}</h1>
-        <p>${esc(t('tagline'))}</p>
+      <div style="margin-bottom:10px;">
+        <button type="button" class="btn btn-sm" id="btn-back-portals">‹ ${esc(t('backToPortals'))}</button>
       </div>
 
       <div class="card">
+        <div class="portal-auth-header">
+          <div class="portal-auth-thumb">${activePortal.svg}</div>
+          <div>
+            <div style="font-size:0.72rem;font-weight:800;color:var(--primary);text-transform:uppercase;">${esc(t('selectedPortal'))}</div>
+            <h2 style="margin:0;font-size:1.15rem;font-weight:800;">${esc(activePortal.title)}</h2>
+            <div class="help-text">${esc(activePortal.sub)}</div>
+          </div>
+        </div>
+
         <div class="row" style="margin-bottom:14px;">
           <button type="button" class="btn ${authMode === 'login' ? 'btn-primary' : ''}" style="flex:1;" id="tab-login">${esc(t('login'))}</button>
           <button type="button" class="btn ${authMode === 'signup' ? 'btn-primary' : ''}" style="flex:1;" id="tab-signup">${esc(t('signUp'))}</button>
@@ -226,28 +337,26 @@ function renderAuthScreen(main, nav) {
         ` : ''}
 
         <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
-        <div class="stack">
-          <button type="button" class="btn btn-gold btn-block" id="btn-try-demo">✨ ${esc(t('switchDemo'))} (${esc(t('roleClient'))})</button>
-          <div class="row">
-            <button type="button" class="btn btn-sm" style="flex:1;" id="btn-demo-doc">🩺 Demo Vet</button>
-            <button type="button" class="btn btn-sm" style="flex:1;" id="btn-demo-shop">💊 Demo Shop</button>
-            <a class="btn btn-sm" style="flex:1;" href="./admin.html">⚙️ ${esc(t('adminPortal'))}</a>
-          </div>
-          ${!isFirebaseReady() ? `<p class="help-text" style="text-align:center;margin:0;">Firebase placeholders detected — offline Demo Mode ready.</p>` : ''}
-        </div>
+        <button type="button" class="btn btn-gold btn-block" id="btn-try-demo">✨ ${esc(t('tryDemoBtn'))} — ${esc(activePortal.title)}</button>
       </div>
     </div>
   `;
 
+  main.querySelector('#btn-back-portals').addEventListener('click', () => { selectedPortal = null; renderApp(); });
   main.querySelector('#tab-login').addEventListener('click', () => { authMode = 'login'; renderApp(); });
   main.querySelector('#tab-signup').addEventListener('click', () => { authMode = 'signup'; renderApp(); });
   main.querySelectorAll('[data-role]').forEach((b) => {
-    b.addEventListener('click', () => { signupRole = b.getAttribute('data-role'); renderApp(); });
+    b.addEventListener('click', () => {
+      signupRole = b.getAttribute('data-role');
+      selectedPortal = signupRole;
+      renderApp();
+    });
   });
 
-  main.querySelector('#btn-try-demo').addEventListener('click', () => { resetRemindersFlag(); enterDemoMode('client'); });
-  main.querySelector('#btn-demo-doc').addEventListener('click', () => { enterDemoMode('doctor'); });
-  main.querySelector('#btn-demo-shop').addEventListener('click', () => { enterDemoMode('shop'); });
+  main.querySelector('#btn-try-demo').addEventListener('click', () => {
+    resetRemindersFlag();
+    enterDemoMode(selectedPortal);
+  });
 
   main.querySelector('#btn-forgot')?.addEventListener('click', async () => {
     const email = main.querySelector('#au-email').value.trim();
