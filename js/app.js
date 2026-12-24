@@ -199,6 +199,8 @@ function renderAuthScreen(main, nav) {
     }
   ];
 
+  const showDemoControls = !isFirebaseReady() || getMode() === 'demo';
+
   // View 1: 4 separate illustrated portal sections (Client w/ man+dog, Doctor, Shop, Admin)
   if (!selectedPortal) {
     main.innerHTML = `
@@ -224,21 +226,16 @@ function renderAuthScreen(main, nav) {
               <div class="portal-actions">
                 ${p.id === 'admin' ? `
                   <a class="btn ${p.ctaClass} btn-block btn-sm" href="./admin.html">${esc(t('openAdminPortal'))}</a>
-                  <button type="button" class="btn btn-gold-outline btn-block btn-sm" data-demo-portal="admin">${esc(t('tryDemoBtn'))}</button>
                 ` : `
                   <button type="button" class="btn ${p.ctaClass} btn-block btn-sm" data-open-portal="${p.id}">${esc(t('enterPortal'))}</button>
-                  <button type="button" class="btn btn-gold-outline btn-block btn-sm" data-demo-portal="${p.id}">${esc(t('tryDemoBtn'))}</button>
                 `}
+                ${showDemoControls ? `
+                  <button type="button" class="btn btn-gold-outline btn-block btn-sm" data-demo-portal="${p.id}">${esc(t('tryDemoBtn'))}</button>
+                ` : ''}
               </div>
             </section>
           `).join('')}
         </div>
-
-        ${!isFirebaseReady() ? `
-          <p class="help-text" style="text-align:center;margin-top:16px;">
-            Firebase placeholders detected — offline Demo Mode ready on every portal card.
-          </p>
-        ` : ''}
       </div>
     `;
 
@@ -336,8 +333,10 @@ function renderAuthScreen(main, nav) {
           </div>
         ` : ''}
 
-        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
-        <button type="button" class="btn btn-gold btn-block" id="btn-try-demo">✨ ${esc(t('tryDemoBtn'))} — ${esc(activePortal.title)}</button>
+        ${showDemoControls ? `
+          <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+          <button type="button" class="btn btn-gold btn-block" id="btn-try-demo">✨ ${esc(t('tryDemoBtn'))} — ${esc(activePortal.title)}</button>
+        ` : ''}
       </div>
     </div>
   `;
@@ -353,7 +352,7 @@ function renderAuthScreen(main, nav) {
     });
   });
 
-  main.querySelector('#btn-try-demo').addEventListener('click', () => {
+  main.querySelector('#btn-try-demo')?.addEventListener('click', () => {
     resetRemindersFlag();
     enterDemoMode(selectedPortal);
   });

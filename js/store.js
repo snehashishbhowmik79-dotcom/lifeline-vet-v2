@@ -252,9 +252,15 @@ function attachFirebaseListeners(userProfile) {
 
 export async function initStore() {
   await loadVaccineSchedules();
-  const forceDemo = (() => {
+  const urlDemo = (() => {
+    try { return new URLSearchParams(window.location.search).get('demo') === '1'; } catch { return false; }
+  })();
+  const forceDemo = urlDemo || (() => {
     try { return localStorage.getItem(DEMO_MODE_FLAG) === '1'; } catch { return false; }
   })();
+  if (urlDemo) {
+    try { localStorage.setItem(DEMO_MODE_FLAG, '1'); } catch {}
+  }
 
   if (!isFirebaseConfigured() || forceDemo) {
     mode = 'demo';
