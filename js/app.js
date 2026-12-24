@@ -199,7 +199,10 @@ function renderAuthScreen(main, nav) {
     }
   ];
 
-  const showDemoControls = !isFirebaseReady() || getMode() === 'demo';
+  const urlDemo = (() => {
+    try { return new URLSearchParams(window.location.search).get('demo') === '1'; } catch { return false; }
+  })();
+  const showDemoControls = !isFirebaseReady() || urlDemo;
 
   // View 1: 4 separate illustrated portal sections (Client w/ man+dog, Doctor, Shop, Admin)
   if (!selectedPortal) {

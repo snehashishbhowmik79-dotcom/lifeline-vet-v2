@@ -255,14 +255,16 @@ export async function initStore() {
   const urlDemo = (() => {
     try { return new URLSearchParams(window.location.search).get('demo') === '1'; } catch { return false; }
   })();
-  const forceDemo = urlDemo || (() => {
-    try { return localStorage.getItem(DEMO_MODE_FLAG) === '1'; } catch { return false; }
-  })();
-  if (urlDemo) {
-    try { localStorage.setItem(DEMO_MODE_FLAG, '1'); } catch {}
-  }
 
-  if (!isFirebaseConfigured() || forceDemo) {
+  // When real Firebase config is present, only enter Demo Mode if ?demo=1 is explicitly in the URL.
+  // Clear any stale localStorage demo flag so browsers never get stuck showing Demo buttons.
+  if (isFirebaseConfigured() && !urlDemo) {
+    try {
+      localStorage.removeItem(DEMO_MODE_FLAG);
+      localStorage.removeItem(DEMO_USER_KEY);
+    } catch {}
+    mode = 'firebase';
+  } else {
     mode = 'demo';
     ensureDemoDB();
     const savedUid = (() => {
