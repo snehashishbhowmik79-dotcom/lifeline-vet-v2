@@ -18,6 +18,7 @@ import {
   getMode,
   getNotices,
   initStore,
+  loginEmail,
   logout,
   subscribe
 } from './store.js';
@@ -53,19 +54,74 @@ function renderAdmin() {
     </header>
   `;
 
-  if (!user || user.role !== 'admin') {
+  if (!user) {
     root.innerHTML = headerHTML + `
       <main class="main-container">
-        <div class="card empty-state" style="max-width:460px;margin:28px auto;">
-          <div class="emoji">🛡️</div>
-          <h2>Admin Access Required</h2>
-          <p class="help-text">Sign in with an account whose <code>role == "admin"</code> (set manually in the Firebase Console). Firestore rules block all non-admin writes.</p>
-          ${getMode() === 'demo' ? `<button type="button" class="btn btn-gold" id="adm-demo-btn">Enter Demo Admin</button>` : `<a class="btn btn-primary" href="./index.html">Go to Login</a>`}
+        <div class="card" style="max-width:440px;margin:28px auto;">
+          <div style="text-align:center;margin-bottom:14px;">
+            <div style="font-size:2rem;">🛡️</div>
+            <h2 style="margin:6px 0 4px;">${esc(t('adminPortal'))} ${esc(t('login'))}</h2>
+            <p class="help-text">Sign in with your admin email & password (<code>role == "admin"</code>).</p>
+          </div>
+          <div id="adm-err" class="error-text hidden" style="margin-bottom:10px;"></div>
+          <form id="adm-login-form">
+            <div class="field">
+              <label for="adm-email">${esc(t('email'))}</label>
+              <input id="adm-email" class="input" type="email" required />
+            </div>
+            <div class="field">
+              <label for="adm-pass">${esc(t('password'))}</label>
+              <input id="adm-pass" class="input" type="password" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="adm-login-btn">${esc(t('login'))}</button>
+          </form>
+          ${getMode() === 'demo' ? `<button type="button" class="btn btn-gold btn-block" style="margin-top:10px;" id="adm-demo-btn">Enter Demo Admin</button>` : ''}
         </div>
       </main>
     `;
     bindHeader(root);
     root.querySelector('#adm-demo-btn')?.addEventListener('click', () => enterDemoMode('admin'));
+    root.querySelector('#adm-login-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = root.querySelector('#adm-err');
+      const btn = root.querySelector('#adm-login-btn');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      try {
+        await loginEmail(root.querySelector('#adm-email').value, root.querySelector('#adm-pass').value);
+        renderAdmin();
+      } catch (err) {
+        errEl.textContent = err?.message || t('errWrongPassword');
+        errEl.classList.remove('hidden');
+        btn.disabled = false;
+      }
+    });
+    return;
+  }
+
+  if (user.role !== 'admin') {
+    root.innerHTML = headerHTML + `
+      <main class="main-container">
+        <div class="card empty-state" style="max-width:460px;margin:28px auto;">
+          <div class="emoji">🛡️</div>
+          <h2>Admin Access Required</h2>
+          <p class="help-text">
+            Signed in as <strong>${esc(user.email || user.name || user.uid)}</strong>
+            (role: <code>${esc(user.role || 'none')}</code>).<br/>
+            Set <code>role == "admin"</code> in Firestore, or log out and sign in with your admin account.
+          </p>
+          <div class="row" style="justify-content:center;margin-top:12px;">
+            <button type="button" class="btn btn-danger" id="adm-switch-logout">${esc(t('logout'))}</button>
+            <a class="btn btn-primary" href="./index.html">← App</a>
+          </div>
+        </div>
+      </main>
+    `;
+    bindHeader(root);
+    root.querySelector('#adm-switch-logout')?.addEventListener('click', async () => {
+      await logout();
+      renderAdmin();
+    });
     return;
   }
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lifeline-vet-v3';
+const CACHE_NAME = 'lifeline-vet-v4';
 const APP_SHELL = [
   './',
   './index.html',
