@@ -88,7 +88,8 @@ function renderHeader() {
       <button type="button" class="icon-btn compact" id="btn-font" title="Text size" aria-label="Toggle font size">${esc(fontLarge ? t('fontNormal') : t('fontLarge'))}</button>
       <button type="button" class="icon-btn compact" id="btn-contrast" title="${esc(t('highContrast'))}" aria-label="${esc(t('highContrast'))}">◐</button>
       ${user ? `
-        <button type="button" class="icon-btn compact" id="btn-privacy" title="${esc(t('privacy'))}" aria-label="${esc(t('privacy'))}">🛡️</button>
+        ${user.role === 'admin' ? `<a class="pill-btn compact" href="./admin.html" title="${esc(t('adminPortal'))}">🛡️ ${esc(t('adminPortal'))}</a>` : ''}
+        <button type="button" class="icon-btn compact" id="btn-privacy" title="${esc(t('privacy'))}" aria-label="${esc(t('privacy'))}">🔒</button>
         <button type="button" class="pill-btn compact" id="btn-logout">${esc(t('logout'))}</button>
       ` : ''}
     </div>
@@ -444,7 +445,7 @@ function renderChatWidget() {
   panel.classList.toggle('hidden', !chatOpen);
   if (!chatOpen) return;
 
-  const animals = user.role === 'client' ? getMyAnimals() : [];
+  const animals = (user.role === 'client' || user.role === 'admin') ? getMyAnimals() : [];
   panel.innerHTML = `
     <div class="chat-header">
       <div>
@@ -502,7 +503,7 @@ function renderChatWidget() {
   panel.querySelectorAll('[data-chip]').forEach((c) => {
     c.addEventListener('click', () => {
       const txt = c.getAttribute('data-chip');
-      if (txt === t('chipNearestVet') && user.role === 'client') {
+      if (txt === t('chipNearestVet') && (user.role === 'client' || user.role === 'admin')) {
         setClientTab('doctors');
         renderApp();
       }
@@ -536,10 +537,7 @@ function renderApp() {
   }
 
   nav.classList.remove('hidden');
-  if (user.role === 'admin') {
-    nav.innerHTML = '';
-    main.innerHTML = `<div class="card empty-state"><p>Admin account signed in.</p><a class="btn btn-primary" href="./admin.html">${esc(t('adminPortal'))}</a></div>`;
-  } else if (user.role === 'doctor') {
+  if (user.role === 'doctor') {
     nav.innerHTML = renderDoctorNav();
     bindDoctorNav(nav, renderApp);
     main.innerHTML = renderDoctorMain();
@@ -550,6 +548,7 @@ function renderApp() {
     main.innerHTML = renderShopMain();
     bindShopMain(main, renderApp);
   } else {
+    // Both 'client' and 'admin' (pet owner) can manage animals, vaccines, vets & orders
     nav.innerHTML = renderClientNav();
     bindClientNav(nav, renderApp);
     main.innerHTML = renderClientMain();

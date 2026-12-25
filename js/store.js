@@ -238,6 +238,9 @@ function attachFirebaseListeners(userProfile) {
     watchDocList(collection(fbDb, 'users'), 'users', true);
     watchDocList(collection(fbDb, 'auditLogs'), 'auditLogs', false);
     watchDocList(collection(fbDb, 'counters'), 'counters', true);
+    watchDocList(query(collection(fbDb, 'animals'), where('ownerUid', '==', userProfile.uid)), 'animals');
+    watchDocList(query(collection(fbDb, 'appts'), where('clientUid', '==', userProfile.uid)), 'appts');
+    watchDocList(query(collection(fbDb, 'orders'), where('clientUid', '==', userProfile.uid)), 'orders');
   }
 
   // Own profile listener (captures admin verification changes live)
@@ -333,7 +336,7 @@ export function getMyAnimals() {
 export function getAppts() {
   if (!currentUser) return [];
   const list = dbRef().appts || [];
-  if (currentUser.role === 'client') return list.filter((a) => a.clientUid === currentUser.uid);
+  if (currentUser.role === 'client' || currentUser.role === 'admin') return list.filter((a) => a.clientUid === currentUser.uid);
   if (currentUser.role === 'doctor') return list.filter((a) => a.doctorUid === currentUser.uid);
   return list;
 }
@@ -341,7 +344,7 @@ export function getAppts() {
 export function getOrders() {
   if (!currentUser) return [];
   const list = dbRef().orders || [];
-  if (currentUser.role === 'client') return list.filter((o) => o.clientUid === currentUser.uid);
+  if (currentUser.role === 'client' || currentUser.role === 'admin') return list.filter((o) => o.clientUid === currentUser.uid);
   if (currentUser.role === 'doctor') return list.filter((o) => o.vetUid === currentUser.uid);
   if (currentUser.role === 'shop') return list.filter((o) => o.shopUid === currentUser.uid);
   return list;
